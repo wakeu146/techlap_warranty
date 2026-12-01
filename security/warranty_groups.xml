@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Keep warranty roles together in the user access settings. -->
+    <record id="module_category_techlap_warranty" model="ir.module.category">
+        <field name="name">TECH LAP Warranty</field>
+        <field name="sequence">35</field>
+    </record>
+
+    <!-- Odoo 19 groups are organized through a privilege within this category. -->
+    <record id="privilege_techlap_warranty" model="res.groups.privilege">
+        <field name="name">TECH LAP Warranty</field>
+        <field name="category_id" ref="module_category_techlap_warranty"/>
+    </record>
+
+    <!-- Sales staff can view warranties and open claims. -->
+    <record id="group_warranty_sales" model="res.groups">
+        <field name="name">Warranty Sales</field>
+        <field name="privilege_id" ref="privilege_techlap_warranty"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Technicians inherit the sales view and can inspect and decide claims. -->
+    <record id="group_warranty_technician" model="res.groups">
+        <field name="name">Warranty Technician</field>
+        <field name="privilege_id" ref="privilege_techlap_warranty"/>
+        <field name="implied_ids" eval="[(4, ref('techlap_warranty.group_warranty_sales'))]"/>
+    </record>
+
+    <!-- Managers inherit technician access and can manage warranty rules. -->
+    <record id="group_warranty_manager" model="res.groups">
+        <field name="name">Warranty Manager</field>
+        <field name="privilege_id" ref="privilege_techlap_warranty"/>
+        <field name="implied_ids" eval="[(4, ref('techlap_warranty.group_warranty_technician'))]"/>
+    </record>
+
+    <!-- The scheduled expiry and invoice reconciliation jobs run as this manager. -->
+    <record id="base.user_admin" model="res.users">
+        <field name="group_ids" eval="[(4, ref('techlap_warranty.group_warranty_manager')), (4, ref('account.group_account_invoice'))]"/>
+    </record>
+</odoo>

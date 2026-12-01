@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_techlap_warranty_sales,techlap.warranty sales,model_techlap_warranty,techlap_warranty.group_warranty_sales,1,0,0,0
+access_techlap_warranty_manager,techlap.warranty manager,model_techlap_warranty,techlap_warranty.group_warranty_manager,1,1,1,0
+access_techlap_warranty_stock,techlap.warranty stock automation,model_techlap_warranty,stock.group_stock_user,1,0,1,0
+access_techlap_warranty_account_invoice,techlap.warranty invoice links,model_techlap_warranty,account.group_account_invoice,1,1,0,0
+access_techlap_warranty_claim_sales,techlap.warranty.claim sales,model_techlap_warranty_claim,techlap_warranty.group_warranty_sales,1,0,1,0
+access_techlap_warranty_claim_technician,techlap.warranty.claim technician,model_techlap_warranty_claim,techlap_warranty.group_warranty_technician,1,1,1,0
+access_techlap_warranty_claim_stock,techlap.warranty.claim stock lookup,model_techlap_warranty_claim,stock.group_stock_user,1,0,0,0
+access_techlap_warranty_return_sales,techlap.warranty.return sales,model_techlap_warranty_return,techlap_warranty.group_warranty_sales,1,0,0,0
+access_techlap_warranty_return_stock,techlap.warranty.return stock logging,model_techlap_warranty_return,stock.group_stock_user,1,0,1,0
+access_techlap_warranty_repair_technician,techlap.repair order technician,repair.model_repair_order,techlap_warranty.group_warranty_technician,1,1,1,0
+access_techlap_warranty_repair_tag_technician,techlap.repair tags technician,repair.model_repair_tags,techlap_warranty.group_warranty_technician,1,0,0,0

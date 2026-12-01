@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Show warranty records in the standard Odoo list view. -->
+    <record id="view_techlap_warranty_list" model="ir.ui.view">
+        <field name="name">techlap.warranty.list</field>
+        <field name="model">techlap.warranty</field>
+        <field name="arch" type="xml">
+            <list string="Warranties" create="1" edit="1">
+                <field name="reference"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="quantity"/>
+                <field name="returned_quantity"/>
+                <field name="product_uom_id"/>
+                <field name="warranty_months"/>
+                <field name="invoice_id"/>
+                <field name="invoice_ids"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Group warranty details and restrict serial choices to the chosen product. -->
+    <record id="view_techlap_warranty_form" model="ir.ui.view">
+        <field name="name">techlap.warranty.form</field>
+        <field name="model">techlap.warranty</field>
+        <field name="arch" type="xml">
+            <form string="Warranty" create="1" edit="1">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="reference"/>
+                            <field name="partner_id"/>
+                            <field name="product_id"/>
+                            <field name="lot_id" domain="[('product_id', '=', product_id)]"/>
+                            <field name="quantity"/>
+                            <field name="product_uom_id"/>
+                        </group>
+                        <group>
+                            <field name="status"/>
+                            <field name="start_date"/>
+                            <field name="warranty_months"/>
+                            <field name="end_date"/>
+                        </group>
+                    </group>
+                    <group string="Saved Warranty Terms">
+                        <field name="warranty_terms" nolabel="1"/>
+                    </group>
+                    <group string="Void Reason">
+                        <field
+                            name="void_reason"
+                            groups="techlap_warranty.group_warranty_manager"
+                        />
+                    </group>
+                    <group string="Related Documents">
+                        <field name="sale_order_id"/>
+                        <field name="picking_id"/>
+                        <field name="invoice_id"/>
+                        <field name="invoice_ids" widget="many2many_tags"/>
+                    </group>
+                    <group string="Return History">
+                        <field name="returned_quantity"/>
+                        <field name="return_ids" readonly="1">
+                            <list>
+                                <field name="return_picking_id"/>
+                                <field name="return_move_id"/>
+                                <field name="return_move_line_id"/>
+                                <field name="quantity"/>
+                            </list>
+                        </field>
+                    </group>
+                    <group string="Claims">
+                        <field name="claim_ids" readonly="1">
+                            <list>
+                                <field name="reference"/>
+                                <field name="date_received"/>
+                                <field name="decision"/>
+                                <field name="outcome"/>
+                                <field name="status"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Make the requested warranty fields available in the search bar. -->
+    <record id="view_techlap_warranty_search" model="ir.ui.view">
+        <field name="name">techlap.warranty.search</field>
+        <field name="model">techlap.warranty</field>
+        <field name="arch" type="xml">
+            <search string="Search Warranties">
+                <field name="reference"/>
+                <field name="lot_id" string="Serial Number"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="invoice_id" string="Invoice"/>
+                <field name="invoice_ids" string="Additional Invoices"/>
+                <field name="product_id"/>
+                <field name="status"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Open warranties for the authorized sales, technician, and manager roles. -->
+    <record id="action_techlap_warranty" model="ir.actions.act_window">
+        <field name="name">Warranties</field>
+        <field name="res_model">techlap.warranty</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_techlap_warranty_search"/>
+    </record>
+
+    <!-- Expose the warranty list as its own application menu. -->
+    <menuitem
+        id="menu_techlap_warranty"
+        name="Warranties"
+        action="action_techlap_warranty"
+        groups="techlap_warranty.group_warranty_sales"
+        sequence="50"
+    />
+</odoo>

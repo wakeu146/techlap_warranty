@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- A shared sequence gives every warranty a unique human-readable reference. -->
+    <data noupdate="1">
+        <record id="sequence_techlap_warranty" model="ir.sequence">
+            <field name="name">Warranty</field>
+            <field name="code">techlap.warranty</field>
+            <field name="prefix">WAR/</field>
+            <field name="padding">5</field>
+        </record>
+    </data>
+</odoo>

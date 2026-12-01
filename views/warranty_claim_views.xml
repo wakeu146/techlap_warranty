@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- List claims with their warranty, customer, decision, and lifecycle status. -->
+    <record id="view_techlap_warranty_claim_list" model="ir.ui.view">
+        <field name="name">techlap.warranty.claim.list</field>
+        <field name="model">techlap.warranty.claim</field>
+        <field name="arch" type="xml">
+            <list string="Warranty Claims" edit="0">
+                <field name="reference"/>
+                <field name="warranty_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="date_received"/>
+                <field
+                    name="decision"
+                    groups="techlap_warranty.group_warranty_technician"
+                />
+                <field
+                    name="outcome"
+                    groups="techlap_warranty.group_warranty_technician"
+                />
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Use explicit actions so decisions are checked on the server. -->
+    <record id="view_techlap_warranty_claim_form" model="ir.ui.view">
+        <field name="name">techlap.warranty.claim.form</field>
+        <field name="model">techlap.warranty.claim</field>
+        <field name="arch" type="xml">
+            <form string="Warranty Claim" edit="1">
+                <header>
+                    <button
+                        name="action_start_review"
+                        type="object"
+                        string="Start Review"
+                        invisible="status != 'open'"
+                        groups="techlap_warranty.group_warranty_technician"
+                    />
+                    <button
+                        name="action_approve"
+                        type="object"
+                        string="Approve"
+                        invisible="status not in ['open', 'in_progress']"
+                        groups="techlap_warranty.group_warranty_technician"
+                    />
+                    <button
+                        name="action_reject"
+                        type="object"
+                        string="Reject"
+                        invisible="status not in ['open', 'in_progress']"
+                        groups="techlap_warranty.group_warranty_technician"
+                    />
+                    <button
+                        name="action_close"
+                        type="object"
+                        string="Close"
+                        invisible="status not in ['approved', 'rejected']"
+                        groups="techlap_warranty.group_warranty_technician"
+                    />
+                    <button
+                        name="action_approve_exception"
+                        type="object"
+                        string="Approve Exception"
+                        invisible="status not in ['open', 'in_progress']"
+                        groups="techlap_warranty.group_warranty_manager"
+                    />
+                    <field name="status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="reference"/>
+                            <field name="warranty_id"/>
+                            <field name="partner_id"/>
+                            <field name="product_id"/>
+                            <field name="date_received"/>
+                            <field name="quantity"/>
+                        </group>
+                        <group>
+                            <field
+                                name="decision"
+                                groups="techlap_warranty.group_warranty_technician"
+                            />
+                            <field
+                                name="outcome"
+                                readonly="decision != 'pending'"
+                                groups="techlap_warranty.group_warranty_technician"
+                            />
+                            <field
+                                name="decision_reason"
+                                groups="techlap_warranty.group_warranty_technician"
+                            />
+                            <field
+                                name="manager_exception_reason"
+                                groups="techlap_warranty.group_warranty_manager"
+                            />
+                            <field
+                                name="repair_id"
+                                groups="techlap_warranty.group_warranty_technician"
+                            />
+                        </group>
+                    </group>
+                    <group string="Inspection">
+                        <field name="problem"/>
+                        <field name="device_condition"/>
+                        <field name="items_received"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Let users find claims by reference, warranty, customer, or current state. -->
+    <record id="view_techlap_warranty_claim_search" model="ir.ui.view">
+        <field name="name">techlap.warranty.claim.search</field>
+        <field name="model">techlap.warranty.claim</field>
+        <field name="arch" type="xml">
+            <search string="Search Warranty Claims">
+                <field name="reference"/>
+                <field name="warranty_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="decision"/>
+                <field name="status"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Add the claim workspace under the existing warranty menu. -->
+    <record id="action_techlap_warranty_claim" model="ir.actions.act_window">
+        <field name="name">Warranty Claims</field>
+        <field name="res_model">techlap.warranty.claim</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_techlap_warranty_claim_search"/>
+    </record>
+    <menuitem
+        id="menu_techlap_warranty_claim"
+        name="Claims"
+        parent="menu_techlap_warranty"
+        action="action_techlap_warranty_claim"
+        groups="techlap_warranty.group_warranty_sales"
+        sequence="10"
+    />
+</odoo>

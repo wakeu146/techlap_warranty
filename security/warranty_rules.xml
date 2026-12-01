@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Keep warranty and return records inside each user's allowed companies. -->
+    <record id="rule_techlap_warranty_company" model="ir.rule">
+        <field name="name">TECH LAP Warranty company access</field>
+        <field name="model_id" ref="model_techlap_warranty"/>
+        <field
+            name="groups"
+            eval="[(4, ref('techlap_warranty.group_warranty_sales')), (4, ref('stock.group_stock_user')), (4, ref('account.group_account_invoice'))]"
+        />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- Sales and technicians see claims only for their allowed companies. -->
+    <record id="rule_techlap_warranty_claim_company" model="ir.rule">
+        <field name="name">TECH LAP Warranty claim company access</field>
+        <field name="model_id" ref="model_techlap_warranty_claim"/>
+        <field name="groups" eval="[(4, ref('techlap_warranty.group_warranty_sales'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- Warehouse users only need to find approved replacement claims. -->
+    <record id="rule_techlap_warranty_claim_stock_replacement" model="ir.rule">
+        <field name="name">Stock users: approved warranty replacements</field>
+        <field name="model_id" ref="model_techlap_warranty_claim"/>
+        <field name="groups" eval="[(4, ref('stock.group_stock_user'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids), ('decision', '=', 'approved'), ('outcome', '=', 'replacement')]</field>
+    </record>
+
+    <!-- Warranty sales and stock users see return history only in allowed companies. -->
+    <record id="rule_techlap_warranty_return_company" model="ir.rule">
+        <field name="name">TECH LAP Warranty return company access</field>
+        <field name="model_id" ref="model_techlap_warranty_return"/>
+        <field
+            name="groups"
+            eval="[(4, ref('techlap_warranty.group_warranty_sales')), (4, ref('stock.group_stock_user'))]"
+        />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

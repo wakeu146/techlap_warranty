@@ -1,0 +1,21 @@
+{
+    "name": "TECH LAP Warranty",
+    "version": "19.0.1.0.0",
+    "depends": ["product", "stock", "sale", "account", "repair"],
+    "license": "LGPL-3",
+    "data": [
+        "security/warranty_groups.xml",
+        "security/warranty_rules.xml",
+        "security/ir.model.access.csv",
+        "data/warranty_sequence.xml",
+        "data/warranty_claim_sequence.xml",
+        "data/warranty_expiry_cron.xml",
+        "views/product_template_views.xml",
+        "views/warranty_views.xml",
+        "views/warranty_claim_views.xml",
+        "views/stock_picking_views.xml",
+        "reports/warranty_certificate.xml",
+    ],
+    "installable": True,
+    "application": True,
+}

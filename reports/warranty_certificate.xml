@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Bind a printable A4 PDF certificate to warranty records. -->
+    <record id="action_report_warranty_certificate" model="ir.actions.report">
+        <field name="name">Warranty Certificate</field>
+        <field name="model">techlap.warranty</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">techlap_warranty.report_warranty_certificate</field>
+        <field name="report_file">techlap_warranty.report_warranty_certificate</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+        <field name="binding_model_id" ref="model_techlap_warranty"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Warranty - %s' % (object.reference)</field>
+    </record>
+
+    <!-- Keep the certificate compact so normal warranty terms fit on one page. -->
+    <template id="report_warranty_certificate">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="company" t-value="doc.company_id"/>
+                <t t-call="web.external_layout">
+                    <div class="page warranty-certificate">
+                        <style>
+                            .warranty-certificate {
+                                font-size: 10pt;
+                            }
+                            .warranty-certificate h2 {
+                                margin-bottom: 12px;
+                                text-align: center;
+                            }
+                            .warranty-company {
+                                margin-bottom: 12px;
+                            }
+                            .warranty-details {
+                                border-collapse: collapse;
+                                width: 100%;
+                            }
+                            .warranty-details td {
+                                border-bottom: 1px solid #cccccc;
+                                padding: 5px 8px;
+                                vertical-align: top;
+                            }
+                            .warranty-label {
+                                font-weight: bold;
+                                width: 28%;
+                            }
+                            .warranty-terms {
+                                min-height: 45px;
+                                white-space: pre-wrap;
+                                overflow-wrap: anywhere;
+                            }
+                            .warranty-signatures {
+                                margin-top: 28px;
+                                width: 100%;
+                            }
+                            .warranty-signatures td {
+                                padding: 8px 18px 0 0;
+                                width: 50%;
+                            }
+                            .warranty-signature-line {
+                                border-top: 1px solid #333333;
+                                margin-top: 30px;
+                                padding-top: 5px;
+                            }
+                        </style>
+
+                        <h2>Warranty Certificate</h2>
+
+                        <div class="warranty-company">
+                            <strong t-field="doc.company_id.name"/>
+                            <div
+                                t-field="doc.company_id.partner_id"
+                                t-options='{"widget": "contact", "fields": ["address", "phone", "email", "vat"], "no_marker": true}'
+                            />
+                        </div>
+
+                        <table class="warranty-details">
+                            <tbody>
+                                <tr>
+                                    <td class="warranty-label">Warranty Number</td>
+                                    <td><span t-field="doc.reference"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="warranty-label">Customer</td>
+                                    <td><span t-field="doc.partner_id.name"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="warranty-label">Customer Phone</td>
+                                    <td>
+                                        <span t-if="doc.partner_id.phone"
+                                              t-esc="doc.partner_id.phone"/>
+                                        <span t-else="">Not provided</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="warranty-label">Product</td>
+                                    <td><span t-field="doc.product_id"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="warranty-label">Serial Number</td>
+                                    <td>
+                                        <span t-if="doc.lot_id" t-field="doc.lot_id.name"/>
+                                        <span t-else="">Not recorded</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="warranty-label">Quantity</td>
+                                    <td>
+                                        <span t-field="doc.quantity"/>
+                                        <span t-field="doc.product_uom_id"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="warranty-label">Invoice(s)</td>
+                                    <td>
+                                        <t t-set="invoices" t-value="doc.invoice_ids | doc.invoice_id"/>
+                                        <span t-if="invoices"
+                                              t-esc="', '.join(invoices.mapped('name'))"/>
+                                        <span t-else="">Not linked</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="warranty-label">Start Date</td>
+                                    <td>
+                                        <span t-esc="doc.start_date.strftime('%d/%m/%Y')"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="warranty-label">Duration</td>
+                                    <td><span t-field="doc.warranty_months"/> months</td>
+                                </tr>
+                                <tr>
+                                    <td class="warranty-label">End Date</td>
+                                    <td>
+                                        <span t-esc="doc.end_date.strftime('%d/%m/%Y')"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="warranty-label">Status</td>
+                                    <td><span t-field="doc.status"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4>Warranty Terms</h4>
+                        <div class="warranty-terms">
+                            <span t-if="doc.warranty_terms" t-esc="doc.warranty_terms"/>
+                            <span t-else="">No additional terms were recorded.</span>
+                        </div>
+
+                        <h4>Claim Instructions</h4>
+                        <p>
+                            For assistance, contact the company using the details above
+                            and provide this warranty number and the device.
+                        </p>
+
+                        <table class="warranty-signatures">
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="warranty-signature-line">
+                                            Customer Signature / Date
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="warranty-signature-line">
+                                            Company Representative / Date
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

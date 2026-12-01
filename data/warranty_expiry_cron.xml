@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Run after each covered end date so the final day remains active. -->
+    <record id="ir_cron_techlap_warranty_expiry" model="ir.cron">
+        <field name="name">Expire TECH LAP Warranties</field>
+        <field name="model_id" ref="model_techlap_warranty"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_expire_warranties()</field>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

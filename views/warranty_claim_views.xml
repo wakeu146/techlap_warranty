@@ -5,12 +5,20 @@
         <field name="name">techlap.warranty.claim.list</field>
         <field name="model">techlap.warranty.claim</field>
         <field name="arch" type="xml">
-            <list string="Warranty Claims" edit="0">
+            <list
+                string="Warranty Claims"
+                edit="0"
+                decoration-info="status == 'in_progress'"
+                decoration-success="status == 'approved'"
+                decoration-danger="status == 'rejected'"
+                decoration-muted="status == 'closed'"
+            >
                 <field name="reference"/>
                 <field name="warranty_id"/>
                 <field name="partner_id"/>
                 <field name="product_id"/>
                 <field name="date_received"/>
+                <field name="status" widget="badge"/>
                 <field
                     name="decision"
                     groups="techlap_warranty.group_warranty_technician"
@@ -19,7 +27,6 @@
                     name="outcome"
                     groups="techlap_warranty.group_warranty_technician"
                 />
-                <field name="status"/>
             </list>
         </field>
     </record>
@@ -29,7 +36,7 @@
         <field name="name">techlap.warranty.claim.form</field>
         <field name="model">techlap.warranty.claim</field>
         <field name="arch" type="xml">
-            <form string="Warranty Claim" edit="1">
+            <form string="Warranty Claim">
                 <header>
                     <button
                         name="action_start_review"
@@ -66,12 +73,18 @@
                         invisible="status not in ['open', 'in_progress']"
                         groups="techlap_warranty.group_warranty_manager"
                     />
-                    <field name="status" widget="statusbar"/>
+                    <field
+                        name="status"
+                        widget="statusbar"
+                        statusbar_visible="open,in_progress,approved,rejected,closed"
+                    />
                 </header>
                 <sheet>
+                    <div class="oe_title">
+                        <h1><field name="reference" readonly="1"/></h1>
+                    </div>
                     <group>
                         <group>
-                            <field name="reference"/>
                             <field name="warranty_id"/>
                             <field name="partner_id"/>
                             <field name="product_id"/>
@@ -88,25 +101,48 @@
                                 readonly="decision != 'pending'"
                                 groups="techlap_warranty.group_warranty_technician"
                             />
-                            <field
-                                name="decision_reason"
-                                groups="techlap_warranty.group_warranty_technician"
-                            />
-                            <field
-                                name="manager_exception_reason"
-                                groups="techlap_warranty.group_warranty_manager"
-                            />
-                            <field
-                                name="repair_id"
-                                groups="techlap_warranty.group_warranty_technician"
-                            />
                         </group>
                     </group>
-                    <group string="Inspection">
-                        <field name="problem"/>
-                        <field name="device_condition"/>
-                        <field name="items_received"/>
-                    </group>
+                    <notebook>
+                        <!-- Keep the customer's report easy to find. -->
+                        <page string="Claim Details">
+                            <group>
+                                <field name="problem" nolabel="1"/>
+                            </group>
+                        </page>
+                        <!-- Record the condition of items received for inspection. -->
+                        <page string="Inspection">
+                            <group>
+                                <group>
+                                    <field name="device_condition"/>
+                                </group>
+                                <group>
+                                    <field name="items_received"/>
+                                </group>
+                            </group>
+                        </page>
+                        <!-- Keep decision reasons and repair details together. -->
+                        <page string="Decision">
+                            <group>
+                                <group>
+                                    <field
+                                        name="decision_reason"
+                                        groups="techlap_warranty.group_warranty_technician"
+                                    />
+                                    <field
+                                        name="manager_exception_reason"
+                                        groups="techlap_warranty.group_warranty_manager"
+                                    />
+                                </group>
+                                <group>
+                                    <field
+                                        name="repair_id"
+                                        groups="techlap_warranty.group_warranty_technician"
+                                    />
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
@@ -124,6 +160,48 @@
                 <field name="product_id"/>
                 <field name="decision"/>
                 <field name="status"/>
+                <separator/>
+                <filter
+                    name="filter_open"
+                    string="Open"
+                    domain="[('status', '=', 'open')]"
+                />
+                <filter
+                    name="filter_in_progress"
+                    string="In Progress"
+                    domain="[('status', '=', 'in_progress')]"
+                />
+                <filter
+                    name="filter_approved"
+                    string="Approved"
+                    domain="[('status', '=', 'approved')]"
+                />
+                <filter
+                    name="filter_rejected"
+                    string="Rejected"
+                    domain="[('status', '=', 'rejected')]"
+                />
+                <filter
+                    name="filter_closed"
+                    string="Closed"
+                    domain="[('status', '=', 'closed')]"
+                />
+                <separator/>
+                <filter
+                    name="group_by_customer"
+                    string="Customer"
+                    context="{'group_by': 'partner_id'}"
+                />
+                <filter
+                    name="group_by_product"
+                    string="Product"
+                    context="{'group_by': 'product_id'}"
+                />
+                <filter
+                    name="group_by_status"
+                    string="Status"
+                    context="{'group_by': 'status'}"
+                />
             </search>
         </field>
     </record>

@@ -1,0 +1,971 @@
+# Translation of Odoo Server.
+# This file contains the French translations for TECH LAP Warranty.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: techlap_warranty
+#: model:ir.module.module,shortdesc:techlap_warranty.module_techlap_warranty
+#: model:ir.model,name:techlap_warranty.model_techlap_warranty
+#: model:ir.module.category,name:techlap_warranty.module_category_techlap_warranty
+#: model:res.groups.privilege,name:techlap_warranty.privilege_techlap_warranty
+msgid "TECH LAP Warranty"
+msgstr "TECH LAP Garantie"
+
+#. module: techlap_warranty
+#: model:ir.model,name:techlap_warranty.model_techlap_warranty_claim
+#: model:ir.sequence,name:techlap_warranty.sequence_techlap_warranty_claim
+msgid "TECH LAP Warranty Claim"
+msgstr "Réclamation de garantie TECH LAP"
+
+#. module: techlap_warranty
+#: model:ir.model,name:techlap_warranty.model_techlap_warranty_return
+msgid "Warranty Return History"
+msgstr "Historique des retours sous garantie"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_product_template__has_warranty
+msgid "Has Warranty"
+msgstr "Avec garantie"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_product_template__warranty_months
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__warranty_months
+msgid "Duration (Months)"
+msgstr "Durée (mois)"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_product_template__warranty_terms
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__warranty_terms
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_form
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "Warranty Terms"
+msgstr "Conditions de garantie"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__reference
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_claim__reference
+msgid "Reference"
+msgstr "Référence"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__partner_id
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_claim__partner_id
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_search
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_claim_search
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "Customer"
+msgstr "Client"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__company_id
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_claim__company_id
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_return__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__product_id
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_claim__product_id
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_search
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_claim_search
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "Product"
+msgstr "Article"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__lot_id
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_search
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "Serial Number"
+msgstr "Numéro de série"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__sale_order_id
+msgid "Sales Order"
+msgstr "Commande client"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__sale_order_line_id
+msgid "Sales Order Line"
+msgstr "Ligne de commande client"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__picking_id
+msgid "Delivery"
+msgstr "Livraison"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__source_move_id
+msgid "Source Delivery Line"
+msgstr "Ligne de livraison d'origine"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__source_move_line_id
+msgid "Source Serial Operation"
+msgstr "Opération de série d'origine"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__quantity
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "Quantity"
+msgstr "Quantité"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__product_uom_id
+msgid "Unit of Measure"
+msgstr "Unité de mesure"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__invoice_id
+msgid "Primary Invoice"
+msgstr "Facture principale"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__invoice_ids
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_search
+msgid "Additional Invoices"
+msgstr "Factures supplémentaires"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__start_date
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "Start Date"
+msgstr "Date de début"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__end_date
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "End Date"
+msgstr "Date de fin"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__status
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_claim__status
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_search
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_claim_search
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "Status"
+msgstr "Statut"
+
+#. module: techlap_warranty
+#: model:ir.model.fields.selection,name:techlap_warranty.selection__techlap_warranty__status__active
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_search
+msgid "Active"
+msgstr "Active"
+
+#. module: techlap_warranty
+#: model:ir.model.fields.selection,name:techlap_warranty.selection__techlap_warranty__status__expired
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_search
+msgid "Expired"
+msgstr "Expirée"
+
+#. module: techlap_warranty
+#: model:ir.model.fields.selection,name:techlap_warranty.selection__techlap_warranty__status__void
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_search
+msgid "Void"
+msgstr "Annulée"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__void_reason
+msgid "Reason for Voiding"
+msgstr "Motif d'annulation"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__return_ids
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_form
+msgid "Return History"
+msgstr "Historique des retours"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__returned_quantity
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_return__quantity
+msgid "Returned Quantity"
+msgstr "Quantité retournée"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty__claim_ids
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_form
+#: model:ir.actions.act_window,name:techlap_warranty.action_techlap_warranty_claim
+#: model:ir.ui.menu,name:techlap_warranty.menu_techlap_warranty_claim
+msgid "Claims"
+msgstr "Réclamations"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_claim__warranty_id
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_return__warranty_id
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_form
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.product_template_form_view_warranty
+#: model:ir.sequence,name:techlap_warranty.sequence_techlap_warranty
+msgid "Warranty"
+msgstr "Garantie"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_claim__date_received
+msgid "Date Received"
+msgstr "Date de réception"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_claim__problem
+msgid "Reported Problem"
+msgstr "Problème signalé"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_claim__device_condition
+msgid "Device Condition"
+msgstr "État de l'appareil"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_claim__items_received
+msgid "Items Received"
+msgstr "Articles reçus"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_claim__quantity
+msgid "Claim Quantity"
+msgstr "Quantité réclamée"
+
+#. module: techlap_warranty
+#: model:ir.model.fields.selection,name:techlap_warranty.selection__techlap_warranty_claim__decision__pending
+msgid "Pending"
+msgstr "En attente"
+
+#. module: techlap_warranty
+#: model:ir.model.fields.selection,name:techlap_warranty.selection__techlap_warranty_claim__decision__approved
+#: model:ir.model.fields.selection,name:techlap_warranty.selection__techlap_warranty_claim__status__approved
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_claim_search
+msgid "Approved"
+msgstr "Approuvée"
+
+#. module: techlap_warranty
+#: model:ir.model.fields.selection,name:techlap_warranty.selection__techlap_warranty_claim__decision__rejected
+#: model:ir.model.fields.selection,name:techlap_warranty.selection__techlap_warranty_claim__status__rejected
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_claim_search
+msgid "Rejected"
+msgstr "Refusée"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_claim__decision_reason
+msgid "Decision Reason"
+msgstr "Motif de la décision"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_claim__manager_exception_reason
+msgid "Manager Exception Reason"
+msgstr "Motif de dérogation du responsable"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_claim__outcome
+msgid "Outcome"
+msgstr "Résultat"
+
+#. module: techlap_warranty
+#: model:ir.model.fields.selection,name:techlap_warranty.selection__techlap_warranty_claim__outcome__repair
+msgid "Repair"
+msgstr "Réparation"
+
+#. module: techlap_warranty
+#: model:ir.model.fields.selection,name:techlap_warranty.selection__techlap_warranty_claim__outcome__replacement
+msgid "Replacement"
+msgstr "Remplacement"
+
+#. module: techlap_warranty
+#: model:ir.model.fields.selection,name:techlap_warranty.selection__techlap_warranty_claim__outcome__refund
+msgid "Refund"
+msgstr "Remboursement"
+
+#. module: techlap_warranty
+#: model:ir.model.fields.selection,name:techlap_warranty.selection__techlap_warranty_claim__outcome__paid_repair
+msgid "Paid Repair"
+msgstr "Réparation payante"
+
+#. module: techlap_warranty
+#: model:ir.model.fields.selection,name:techlap_warranty.selection__techlap_warranty_claim__outcome__returned_unchanged
+msgid "Returned Unchanged"
+msgstr "Restitué sans réparation"
+
+#. module: techlap_warranty
+#: model:ir.model.fields.selection,name:techlap_warranty.selection__techlap_warranty_claim__status__open
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_claim_search
+msgid "Open"
+msgstr "Ouverte"
+
+#. module: techlap_warranty
+#: model:ir.model.fields.selection,name:techlap_warranty.selection__techlap_warranty_claim__status__in_progress
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_claim_search
+msgid "In Progress"
+msgstr "En cours"
+
+#. module: techlap_warranty
+#: model:ir.model.fields.selection,name:techlap_warranty.selection__techlap_warranty_claim__status__closed
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_claim_search
+msgid "Closed"
+msgstr "Clôturée"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_claim__repair_id
+msgid "Repair Order"
+msgstr "Ordre de réparation"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_claim__replacement_move_ids
+msgid "Replacement Deliveries"
+msgstr "Livraisons de remplacement"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_return__return_picking_id
+msgid "Return Transfer"
+msgstr "Transfert de retour"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_return__return_move_id
+msgid "Return Line"
+msgstr "Ligne de retour"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_techlap_warranty_return__return_move_line_id
+msgid "Returned Serial Operation"
+msgstr "Opération de série retournée"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_stock_move__warranty_replacement_claim_id
+msgid "Warranty Replacement Claim"
+msgstr "Réclamation pour remplacement sous garantie"
+
+#. module: techlap_warranty
+#: model:ir.model.fields,field_description:techlap_warranty.field_stock_move__warranty_return_id
+msgid "Warranty for Return"
+msgstr "Garantie associée au retour"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_list
+#: model:ir.actions.act_window,name:techlap_warranty.action_techlap_warranty
+#: model:ir.ui.menu,name:techlap_warranty.menu_techlap_warranty
+msgid "Warranties"
+msgstr "Garanties"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_form
+msgid "Saved Warranty Terms"
+msgstr "Conditions de garantie enregistrées"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_form
+msgid "Void Reason"
+msgstr "Motif d'annulation"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_form
+msgid "Related Documents"
+msgstr "Documents associés"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_search
+msgid "Search Warranties"
+msgstr "Rechercher des garanties"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_search
+msgid "Invoice"
+msgstr "Facture"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_claim_list
+#: model:ir.actions.act_window,name:techlap_warranty.action_techlap_warranty_claim
+msgid "Warranty Claims"
+msgstr "Réclamations de garantie"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_claim_form
+msgid "Warranty Claim"
+msgstr "Réclamation de garantie"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_claim_form
+msgid "Start Review"
+msgstr "Commencer l'examen"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_claim_form
+msgid "Approve"
+msgstr "Approuver"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_claim_form
+msgid "Reject"
+msgstr "Refuser"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_claim_form
+msgid "Close"
+msgstr "Clôturer"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_claim_form
+msgid "Approve Exception"
+msgstr "Approuver la dérogation"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_claim_form
+msgid "Claim Details"
+msgstr "Détails de la réclamation"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_claim_form
+msgid "Decision"
+msgstr "Décision"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_claim_form
+msgid "Inspection"
+msgstr "Inspection"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.view_techlap_warranty_claim_search
+msgid "Search Warranty Claims"
+msgstr "Rechercher des réclamations de garantie"
+
+#. module: techlap_warranty
+#: model:res.groups,name:techlap_warranty.group_warranty_sales
+msgid "Warranty Sales"
+msgstr "Équipe commerciale - Garanties"
+
+#. module: techlap_warranty
+#: model:res.groups,name:techlap_warranty.group_warranty_technician
+msgid "Warranty Technician"
+msgstr "Technicien des garanties"
+
+#. module: techlap_warranty
+#: model:res.groups,name:techlap_warranty.group_warranty_manager
+msgid "Warranty Manager"
+msgstr "Responsable des garanties"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+#: model:ir.actions.report,name:techlap_warranty.action_report_warranty_certificate
+msgid "Warranty Certificate"
+msgstr "Certificat de garantie"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "Warranty Number"
+msgstr "Numéro de garantie"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "Customer Phone"
+msgstr "Téléphone du client"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "Not provided"
+msgstr "Non renseigné"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "Not recorded"
+msgstr "Non enregistré"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "Invoice(s)"
+msgstr "Facture(s)"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "Duration"
+msgstr "Durée"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "months"
+msgstr "mois"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "Not linked"
+msgstr "Non associée"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "No additional terms were recorded."
+msgstr "Aucune condition supplémentaire n'a été enregistrée."
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "Claim Instructions"
+msgstr "Instructions pour une réclamation"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "For assistance, contact the company using the details above and provide this warranty number and the device."
+msgstr "Pour toute assistance, contactez l'entreprise aux coordonnées ci-dessus et indiquez ce numéro de garantie ainsi que l'appareil."
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "Customer Signature / Date"
+msgstr "Signature du client / Date"
+
+#. module: techlap_warranty
+#: model_terms:ir.ui.view,arch_db:techlap_warranty.report_warranty_certificate
+msgid "Company Representative / Date"
+msgstr "Représentant de l'entreprise / Date"
+
+#. module: techlap_warranty
+#: model:ir.cron,name:techlap_warranty.ir_cron_techlap_warranty_expiry
+msgid "Expire TECH LAP Warranties"
+msgstr "Expirer les garanties TECH LAP"
+
+#. module: techlap_warranty
+#: model:ir.rule,name:techlap_warranty.rule_techlap_warranty_company
+msgid "TECH LAP Warranty company access"
+msgstr "Accès aux garanties TECH LAP par société"
+
+#. module: techlap_warranty
+#: model:ir.rule,name:techlap_warranty.rule_techlap_warranty_claim_company
+msgid "TECH LAP Warranty claim company access"
+msgstr "Accès aux réclamations TECH LAP par société"
+
+#. module: techlap_warranty
+#: model:ir.rule,name:techlap_warranty.rule_techlap_warranty_claim_stock_replacement
+msgid "Stock users: approved warranty replacements"
+msgstr "Utilisateurs du stock : remplacements sous garantie approuvés"
+
+#. module: techlap_warranty
+#: model:ir.rule,name:techlap_warranty.rule_techlap_warranty_return_company
+msgid "TECH LAP Warranty return company access"
+msgstr "Accès aux retours sous garantie TECH LAP par société"
+
+#. module: techlap_warranty
+#: model:ir.actions.report,print_report_name:techlap_warranty.action_report_warranty_certificate
+msgid "'Warranty - %s' % (object.reference)"
+msgstr "'Garantie - %s' % (object.reference)"
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/product_template.py:21
+#: code:addons/techlap_warranty/models/warranty.py:350
+msgid "Warranty duration must be greater than 0 months."
+msgstr "La durée de garantie doit être supérieure à 0 mois."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/product_template.py:34
+msgid "Only warranty managers can set product warranty rules."
+msgstr "Seuls les responsables des garanties peuvent définir les règles de garantie des articles."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/product_template.py:45
+msgid "Only warranty managers can change product warranty rules."
+msgstr "Seuls les responsables des garanties peuvent modifier les règles de garantie des articles."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:123
+msgid "Only warranty managers or authorized stock users can create warranties."
+msgstr "Seuls les responsables des garanties ou les utilisateurs du stock autorisés peuvent créer des garanties."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:137
+msgid "The warranty sequence is not configured."
+msgstr "La séquence des garanties n'est pas configurée."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:150
+msgid "Only warranty managers can edit warranties."
+msgstr "Seuls les responsables des garanties peuvent modifier les garanties."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:153
+msgid "Accounting users may only link matching posted invoices."
+msgstr "Les utilisateurs de la comptabilité peuvent uniquement associer des factures validées correspondantes."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:160
+msgid "Warranties cannot be deleted."
+msgstr "Les garanties ne peuvent pas être supprimées."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:203
+msgid "Accounting users cannot remove invoice links."
+msgstr "Les utilisateurs de la comptabilité ne peuvent pas supprimer les liens vers les factures."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:209
+msgid "Accounting users may only add invoice links."
+msgstr "Les utilisateurs de la comptabilité peuvent uniquement ajouter des liens vers des factures."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:221
+msgid "Accounting users cannot replace the primary invoice."
+msgstr "Les utilisateurs de la comptabilité ne peuvent pas remplacer la facture principale."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:231
+msgid "The invoice must be posted and match the warranty's sales line."
+msgstr "La facture doit être validée et correspondre à la ligne de commande de la garantie."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:253
+msgid "Stock users can create warranties only from completed deliveries."
+msgstr "Les utilisateurs du stock peuvent créer des garanties uniquement à partir de livraisons terminées."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:260
+msgid "A generated warranty needs one exact delivery source."
+msgstr "Une garantie générée doit être liée à une seule source de livraison précise."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:280
+msgid "The source must be a completed, warranty-eligible customer delivery."
+msgstr "La source doit être une livraison client terminée et éligible à la garantie."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:286
+msgid "The delivery source does not match the product's tracking method."
+msgstr "La source de livraison ne correspond pas au mode de suivi de l'article."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:316
+msgid "Warranty values must match the source delivery and product settings."
+msgstr "Les données de la garantie doivent correspondre à la livraison source et aux paramètres de l'article."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:323
+msgid "Warranty quantity must match the delivered quantity."
+msgstr "La quantité garantie doit correspondre à la quantité livrée."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:363
+msgid "The serial number must belong to the selected product."
+msgstr "Le numéro de série doit appartenir à l'article sélectionné."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:379
+msgid "A reason is required to void a warranty."
+msgstr "Un motif est requis pour annuler une garantie."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:105
+msgid "Warranty reference must be unique."
+msgstr "La référence de garantie doit être unique."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:110
+msgid "A delivery line can only create one warranty."
+msgstr "Une ligne de livraison ne peut créer qu'une seule garantie."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty.py:115
+msgid "A serial operation can only create one warranty."
+msgstr "Une opération de série ne peut créer qu'une seule garantie."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:106
+msgid "Claims must be opened before a technician reviews them."
+msgstr "Les réclamations doivent être ouvertes avant leur examen par un technicien."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:114
+msgid "The warranty claim sequence is not configured."
+msgstr "La séquence des réclamations de garantie n'est pas configurée."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:122
+msgid "Only managers can record exception reasons."
+msgstr "Seuls les responsables peuvent saisir des motifs de dérogation."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:124
+msgid "Only managers can approve refund outcomes."
+msgstr "Seuls les responsables peuvent approuver les résultats de type remboursement."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:124
+#: code:addons/techlap_warranty/models/warranty_claim.py:237
+msgid "Only warranty managers can approve refund outcomes."
+msgstr "Seuls les responsables des garanties peuvent approuver un remboursement."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:139
+msgid "A decided claim's basis and decision are locked."
+msgstr "Le motif et la décision d'une réclamation traitée sont verrouillés."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:151
+msgid "Use a valid claim decision transition."
+msgstr "Utilisez une transition de décision de réclamation valide."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:168
+msgid "Use a valid claim status transition."
+msgstr "Utilisez une transition de statut de réclamation valide."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:173
+msgid "Warranty claims cannot be deleted."
+msgstr "Les réclamations de garantie ne peuvent pas être supprimées."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:180
+msgid "Only an open claim can enter review."
+msgstr "Seule une réclamation ouverte peut être examinée."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:188
+#: code:addons/techlap_warranty/models/warranty_claim.py:197
+msgid "Only an open claim can be approved."
+msgstr "Seule une réclamation ouverte peut être approuvée."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:204
+msgid "Enter a manager exception reason before approving this claim."
+msgstr "Saisissez un motif de dérogation avant d'approuver cette réclamation."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:213
+msgid "Only an open claim can be rejected."
+msgstr "Seule une réclamation ouverte peut être refusée."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:215
+msgid "Enter a reason before rejecting a claim."
+msgstr "Saisissez un motif avant de refuser une réclamation."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:224
+msgid "A claim must be approved or rejected before closing."
+msgstr "Une réclamation doit être approuvée ou refusée avant sa clôture."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:233
+msgid "Enter a reason before approving a claim."
+msgstr "Saisissez un motif avant d'approuver une réclamation."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:235
+msgid "Choose an outcome before approving a claim."
+msgstr "Choisissez un résultat avant d'approuver une réclamation."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:239
+msgid "Claims on expired or void warranties cannot be approved."
+msgstr "Les réclamations portant sur des garanties expirées ou annulées ne peuvent pas être approuvées."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:242
+msgid "The claim was received outside the warranty coverage dates."
+msgstr "La réclamation a été reçue en dehors de la période de validité de la garantie."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:251
+msgid "The claim quantity exceeds the warranty quantity not returned."
+msgstr "La quantité réclamée dépasse la quantité garantie non retournée."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:260
+msgid "Only warranty technicians can review claims."
+msgstr "Seuls les techniciens des garanties peuvent examiner les réclamations."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:268
+msgid "Only warranty managers can approve exceptions."
+msgstr "Seuls les responsables des garanties peuvent approuver des dérogations."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:289
+msgid "Claim quantity must be greater than zero."
+msgstr "La quantité réclamée doit être supérieure à zéro."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:294
+msgid "A reason is required to approve or reject a claim."
+msgstr "Un motif est requis pour approuver ou refuser une réclamation."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:298
+msgid "An approved claim must have an outcome."
+msgstr "Une réclamation approuvée doit avoir un résultat."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:302
+msgid "Only managers can approve an expired or void warranty."
+msgstr "Seuls les responsables peuvent approuver une garantie expirée ou annulée."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:309
+msgid "A reason is required for a manager approval exception."
+msgstr "Un motif est requis pour une dérogation d'approbation par un responsable."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:319
+msgid "Only managers can approve a refund outcome."
+msgstr "Seuls les responsables peuvent approuver un remboursement."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:323
+msgid "An approved claim must have an approved decision."
+msgstr "Une réclamation approuvée doit avoir une décision d'approbation."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:326
+msgid "A rejected claim must have a rejected decision."
+msgstr "Une réclamation refusée doit avoir une décision de refus."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:332
+msgid "An approved decision must have an approved or closed status."
+msgstr "Une décision d'approbation doit avoir le statut « Approuvée » ou « Clôturée »."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:339
+msgid "A rejected decision must have a rejected or closed status."
+msgstr "Une décision de refus doit avoir le statut « Refusée » ou « Clôturée »."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:343
+msgid "A pending claim cannot be closed before a decision."
+msgstr "Une réclamation en attente ne peut pas être clôturée avant qu'une décision soit prise."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_claim.py:87
+msgid "Claim reference must be unique."
+msgstr "La référence de réclamation doit être unique."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/stock_picking.py:43
+#: code:addons/techlap_warranty/models/stock_picking.py:48
+msgid "A serial return must identify the returned serial number."
+msgstr "Un retour d'article suivi par numéro de série doit préciser le numéro retourné."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/stock_picking.py:100
+msgid "The selected warranty does not match the original delivery line."
+msgstr "La garantie sélectionnée ne correspond pas à la ligne de livraison d'origine."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/stock_picking.py:104
+msgid "The selected warranty does not match the returned serial number."
+msgstr "La garantie sélectionnée ne correspond pas au numéro de série retourné."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/stock_picking.py:123
+msgid "The return matches more than one warranty. Link it manually."
+msgstr "Le retour correspond à plusieurs garanties. Associez la garantie manuellement."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/stock_picking.py:131
+msgid "The returned serial number does not match its warranty."
+msgstr "Le numéro de série retourné ne correspond pas à sa garantie."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/stock_picking.py:147
+msgid "A warranty replacement must be delivered to a customer."
+msgstr "Un remplacement sous garantie doit être livré à un client."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/stock_picking.py:154
+msgid "The replacement and warranty must belong to the same company."
+msgstr "Le remplacement et la garantie doivent appartenir à la même société."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/stock_picking.py:163
+msgid "A completed delivery must have a delivery date."
+msgstr "Une livraison terminée doit avoir une date de livraison."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/stock_picking.py:201
+msgid "Set a positive warranty duration on %(product)s before validating this delivery."
+msgstr "Définissez une durée de garantie positive sur %(product)s avant de valider cette livraison."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/stock_picking.py:226
+msgid "A serial number is required to create a warranty for %(product)s."
+msgstr "Un numéro de série est requis pour créer une garantie pour %(product)s."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/stock_picking.py:246
+msgid "Each serial-tracked warranty must cover exactly one unit of %(product)s."
+msgstr "Chaque garantie suivie par numéro de série doit couvrir exactement une unité de %(product)s."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/stock_move.py:37
+msgid "The selected warranty must belong to the returned product."
+msgstr "La garantie sélectionnée doit correspondre à l'article retourné."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/stock_move.py:44
+msgid "The selected warranty must belong to the transfer company."
+msgstr "La garantie sélectionnée doit appartenir à la société du transfert."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/stock_move.py:54
+msgid "A replacement move must match an approved replacement claim for the same product and company."
+msgstr "Un mouvement de remplacement doit correspondre à une réclamation de remplacement approuvée pour le même article et la même société."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_return.py:51
+msgid "Returned quantity must be greater than zero."
+msgstr "La quantité retournée doit être supérieure à zéro."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_return.py:56
+msgid "A return record must point to one stock move or serial operation."
+msgstr "Un retour doit être lié à un mouvement de stock ou à une opération de série."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_return.py:63
+msgid "Return history can only record completed moves."
+msgstr "L'historique des retours ne peut enregistrer que des mouvements terminés."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_return.py:78
+msgid "The returned serial operation does not match this warranty."
+msgstr "L'opération de série retournée ne correspond pas à cette garantie."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_return.py:85
+msgid "The return operation does not match the original delivery."
+msgstr "L'opération de retour ne correspond pas à la livraison d'origine."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_return.py:101
+msgid "The returned stock line does not match this warranty."
+msgstr "La ligne de stock retournée ne correspond pas à cette garantie."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_return.py:108
+msgid "The return line does not match the original delivery."
+msgstr "La ligne de retour ne correspond pas à la livraison d'origine."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_return.py:120
+msgid "Warranty return history requires a completed customer return in the warranty company."
+msgstr "L'historique de retour sous garantie exige un retour client terminé dans la société de la garantie."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_return.py:133
+msgid "The return must use its original move or an explicit warranty link."
+msgstr "Le retour doit utiliser son mouvement d'origine ou un lien explicite vers la garantie."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_return.py:144
+msgid "The recorded quantity must match the validated return quantity."
+msgstr "La quantité enregistrée doit correspondre à la quantité du retour validé."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_return.py:153
+msgid "Returned quantity cannot exceed the warranty quantity."
+msgstr "La quantité retournée ne peut pas dépasser la quantité garantie."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_return.py:32
+msgid "A stock return line can only be recorded once."
+msgstr "Une ligne de retour de stock ne peut être enregistrée qu'une seule fois."
+
+#. module: techlap_warranty
+#: code:addons/techlap_warranty/models/warranty_return.py:36
+msgid "A returned serial operation can only be recorded once."
+msgstr "Une opération de série retournée ne peut être enregistrée qu'une seule fois."

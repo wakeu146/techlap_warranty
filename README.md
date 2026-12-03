@@ -46,13 +46,14 @@ transfers, returns, and replacement deliveries do not create a new warranty.
 Point of Sale transactions and past deliveries are not covered by automatic
 creation.
 
-Open **Warranties** to search and review warranty records. The record includes
-the customer, product, serial number where applicable, sales order, delivery,
-invoices, dates, status, saved terms, and return history.
+Open **Warranties** to search and review warranty records. The list highlights
+the status and supports filtering and grouping. Open a record to review coverage,
+saved terms, related documents, return history, and claims in separate tabs.
 
 ### Claims and returns
 
-Use **Warranties → Claims** to register and review claims. Normal approval is
+Use **Warranties → Claims** to register and review claims. The form separates
+the reported problem, inspection, and decision details. Normal approval is
 limited to dates within the warranty coverage and active warranties. Claim
 decisions require a reason. Repairs can be linked through the Repairs
 application; the module does not automatically create stock moves or refunds.
@@ -100,7 +101,10 @@ instance.
 
 This addon targets Odoo 19 and uses Odoo's standard ORM, views, access control,
 scheduled actions, and QWeb reports. The current addon labels are primarily in
-English; French translations can be added separately.
+English, with a French translation included. To use it, install French in
+Odoo's language settings and select French in the user's preferences. English
+is used when the user's language is English. If French was installed before
+adding this translation, update the module to load the new translation file.
 
 ## License
 

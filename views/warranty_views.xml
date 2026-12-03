@@ -5,84 +5,118 @@
         <field name="name">techlap.warranty.list</field>
         <field name="model">techlap.warranty</field>
         <field name="arch" type="xml">
-            <list string="Warranties" create="1" edit="1">
+            <list
+                string="Warranties"
+                decoration-success="status == 'active'"
+                decoration-muted="status == 'expired'"
+                decoration-danger="status == 'void'"
+            >
                 <field name="reference"/>
                 <field name="partner_id"/>
                 <field name="product_id"/>
                 <field name="lot_id"/>
+                <field name="status" widget="badge"/>
                 <field name="start_date"/>
                 <field name="end_date"/>
-                <field name="quantity"/>
-                <field name="returned_quantity"/>
-                <field name="product_uom_id"/>
                 <field name="warranty_months"/>
                 <field name="invoice_id"/>
-                <field name="invoice_ids"/>
-                <field name="status"/>
+                <field name="quantity" optional="hide"/>
+                <field name="product_uom_id" optional="hide"/>
+                <field name="returned_quantity" optional="hide"/>
+                <field name="invoice_ids" optional="hide"/>
             </list>
         </field>
     </record>
 
-    <!-- Group warranty details and restrict serial choices to the chosen product. -->
+    <!-- Present coverage and related records in separate, easy-to-scan tabs. -->
     <record id="view_techlap_warranty_form" model="ir.ui.view">
         <field name="name">techlap.warranty.form</field>
         <field name="model">techlap.warranty</field>
         <field name="arch" type="xml">
-            <form string="Warranty" create="1" edit="1">
+            <form string="Warranty">
+                <header>
+                    <field
+                        name="status"
+                        widget="statusbar"
+                        statusbar_visible="active,expired,void"
+                    />
+                </header>
                 <sheet>
-                    <group>
-                        <group>
-                            <field name="reference"/>
-                            <field name="partner_id"/>
-                            <field name="product_id"/>
-                            <field name="lot_id" domain="[('product_id', '=', product_id)]"/>
-                            <field name="quantity"/>
-                            <field name="product_uom_id"/>
-                        </group>
-                        <group>
-                            <field name="status"/>
-                            <field name="start_date"/>
-                            <field name="warranty_months"/>
-                            <field name="end_date"/>
-                        </group>
-                    </group>
-                    <group string="Saved Warranty Terms">
-                        <field name="warranty_terms" nolabel="1"/>
-                    </group>
-                    <group string="Void Reason">
-                        <field
-                            name="void_reason"
-                            groups="techlap_warranty.group_warranty_manager"
-                        />
-                    </group>
-                    <group string="Related Documents">
-                        <field name="sale_order_id"/>
-                        <field name="picking_id"/>
-                        <field name="invoice_id"/>
-                        <field name="invoice_ids" widget="many2many_tags"/>
-                    </group>
-                    <group string="Return History">
-                        <field name="returned_quantity"/>
-                        <field name="return_ids" readonly="1">
-                            <list>
-                                <field name="return_picking_id"/>
-                                <field name="return_move_id"/>
-                                <field name="return_move_line_id"/>
-                                <field name="quantity"/>
-                            </list>
-                        </field>
-                    </group>
-                    <group string="Claims">
-                        <field name="claim_ids" readonly="1">
-                            <list>
-                                <field name="reference"/>
-                                <field name="date_received"/>
-                                <field name="decision"/>
-                                <field name="outcome"/>
-                                <field name="status"/>
-                            </list>
-                        </field>
-                    </group>
+                    <div class="oe_title">
+                        <h1><field name="reference" readonly="1"/></h1>
+                    </div>
+                    <notebook>
+                        <!-- Keep coverage details and saved terms together. -->
+                        <page string="Warranty">
+                            <group>
+                                <group>
+                                    <field name="partner_id"/>
+                                    <field name="company_id" readonly="1"/>
+                                    <field name="product_id"/>
+                                    <field
+                                        name="lot_id"
+                                        domain="[('product_id', '=', product_id)]"
+                                    />
+                                    <field name="quantity"/>
+                                    <field name="product_uom_id"/>
+                                </group>
+                                <group>
+                                    <field name="start_date"/>
+                                    <field name="warranty_months"/>
+                                    <field name="end_date"/>
+                                </group>
+                            </group>
+                            <group string="Warranty Terms">
+                                <field name="warranty_terms" nolabel="1"/>
+                            </group>
+                            <group string="Void Reason">
+                                <field
+                                    name="void_reason"
+                                    groups="techlap_warranty.group_warranty_manager"
+                                />
+                            </group>
+                        </page>
+                        <!-- Group sales and accounting references for quick access. -->
+                        <page string="Related Documents">
+                            <group>
+                                <group>
+                                    <field name="sale_order_id"/>
+                                    <field name="sale_order_line_id" readonly="1"/>
+                                    <field name="picking_id"/>
+                                </group>
+                                <group>
+                                    <field name="invoice_id"/>
+                                    <field name="invoice_ids" widget="many2many_tags"/>
+                                </group>
+                            </group>
+                        </page>
+                        <!-- Keep return records read-only for a clear audit trail. -->
+                        <page string="Return History">
+                            <group>
+                                <field name="returned_quantity"/>
+                                <field name="return_ids" readonly="1">
+                                    <list create="0" delete="0">
+                                        <field name="return_picking_id"/>
+                                        <field name="return_move_id"/>
+                                        <field name="return_move_line_id"/>
+                                        <field name="quantity"/>
+                                    </list>
+                                </field>
+                            </group>
+                        </page>
+                        <!-- Let users review related claims without editing them here. -->
+                        <page string="Claims">
+                            <field name="claim_ids" readonly="1">
+                                <list create="0" delete="0">
+                                    <field name="reference"/>
+                                    <field name="date_received"/>
+                                    <field name="decision"/>
+                                    <field name="outcome"/>
+                                    <field name="status" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
@@ -101,6 +135,38 @@
                 <field name="invoice_ids" string="Additional Invoices"/>
                 <field name="product_id"/>
                 <field name="status"/>
+                <separator/>
+                <filter
+                    name="filter_active"
+                    string="Active"
+                    domain="[('status', '=', 'active')]"
+                />
+                <filter
+                    name="filter_expired"
+                    string="Expired"
+                    domain="[('status', '=', 'expired')]"
+                />
+                <filter
+                    name="filter_void"
+                    string="Void"
+                    domain="[('status', '=', 'void')]"
+                />
+                <separator/>
+                <filter
+                    name="group_by_customer"
+                    string="Customer"
+                    context="{'group_by': 'partner_id'}"
+                />
+                <filter
+                    name="group_by_product"
+                    string="Product"
+                    context="{'group_by': 'product_id'}"
+                />
+                <filter
+                    name="group_by_status"
+                    string="Status"
+                    context="{'group_by': 'status'}"
+                />
             </search>
         </field>
     </record>
